@@ -48,6 +48,8 @@
 .telegram-copy p { font-size: .78rem; line-height: 1.45; }
 .telegram-button { min-height: 38px; padding: 8px 12px; font-size: .8rem; }
 .telegram-button svg { width: 17px; height: 17px; }
+.telegram-button { background: #3a3a3a; }
+.telegram-button:hover { background: #4a4a4a; }
 
 @media (max-width: 760px) {
   .resource-shell {
