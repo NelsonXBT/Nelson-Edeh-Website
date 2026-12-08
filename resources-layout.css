@@ -1,0 +1,81 @@
+/* Resource landing page layout refinements */
+.resource-shell {
+  width: min(1240px, calc(100% - 56px));
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: start;
+  gap: 56px;
+  padding: 56px 0;
+}
+
+.resource-copy { text-align: center; }
+.resource-copy .profile { margin: 0 auto 30px; }
+.resource-copy h1,
+.resource-copy .description { margin-left: auto; margin-right: auto; }
+.resource-copy h1 { margin-bottom: 18px; }
+.resource-copy { text-align: left; }
+.resource-copy .profile { margin-left: auto; margin-right: auto; }
+.resource-copy h1,
+.resource-copy .description { margin-left: 0; margin-right: 0; }
+.resource-copy { text-align: center; }
+.resource-copy h1,
+.resource-copy .description { margin-left: auto; margin-right: auto; }
+.resource-copy h1 { font-size: clamp(2.35rem, 4vw, 3.65rem); margin-bottom: 12px; }
+.resource-copy .description { font-size: .98rem; line-height: 1.6; }
+.resource-copy .description { color: #f3f3f3; font-weight: 600; font-size: 1.04rem; }
+.resource-instructions { display: grid; gap: 13px; margin-top: 19px; text-align: left; }
+.instruction-option { padding-left: 12px; border-left: 2px solid rgba(217, 154, 39, .48); }
+.instruction-option p { color: #d0d0d0; font-size: .84rem; line-height: 1.5; margin: 0; }
+.instruction-option p + p { margin-top: 6px; }
+.instruction-option .instruction-label { display: flex; align-items: baseline; gap: 8px; color: #f7f7f7; font-size: .89rem; font-weight: 700; margin-bottom: 5px; }
+.instruction-number { color: #D99A27; font-size: .7rem; letter-spacing: .08em; }
+.instruction-option strong { color: #D99A27; }
+.instruction-closing { color: #e3e3e3; font-size: .84rem; font-weight: 500; line-height: 1.5; margin: 13px 0 0; text-align: left; }
+.signup-card { padding-top: 12px; padding-bottom: 12px; }
+.kit-embed { min-height: 0; }
+
+.resource-actions { gap: 12px; width: min(100%, 420px); justify-self: end; }
+.resource-actions { align-self: center; margin-top: 160px; }
+.signup-card { padding: 3px 12px; }
+.signup-card .card-label { margin-bottom: 6px; }
+.signup-card h2 { font-size: 1.22rem; margin-bottom: 6px; }
+.signup-card .card-description { font-size: .88rem; line-height: 1.55; margin-bottom: 12px; }
+.kit-embed { min-height: 0; line-height: 0; }
+.kit-embed iframe { display: block; }
+.privacy-note { margin-top: 4px; font-size: .72rem; }
+.telegram-card { padding: 12px 14px; row-gap: 8px; column-gap: 10px; grid-template-columns: 32px 1fr; }
+.telegram-icon { width: 32px; height: 32px; }
+.telegram-copy h2 { font-size: .94rem; margin-bottom: 3px; }
+.telegram-copy p { font-size: .78rem; line-height: 1.45; }
+.telegram-button { min-height: 38px; padding: 8px 12px; font-size: .8rem; }
+.telegram-button svg { width: 17px; height: 17px; }
+
+@media (max-width: 760px) {
+  .resource-shell {
+    width: min(540px, calc(100% - 32px));
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 22px 0 28px;
+  }
+  .resource-copy .profile { width: 106px; height: 106px; margin-bottom: 15px; }
+  .resource-copy { text-align: center; }
+  .resource-copy .profile { margin-left: auto; margin-right: auto; }
+  .resource-copy h1,
+  .resource-copy .description { margin-left: auto; margin-right: auto; }
+  .resource-copy .description { font-size: .96rem; line-height: 1.5; }
+  .resource-instructions { gap: 11px; margin-top: 13px; }
+  .instruction-option { padding-left: 10px; }
+  .instruction-option p { font-size: .81rem; line-height: 1.45; }
+  .instruction-option .instruction-label { font-size: .85rem; }
+  .instruction-closing { margin-top: 10px; font-size: .81rem; }
+  .signup-card { padding: 0 8px; }
+  .telegram-card { padding: 10px 12px; row-gap: 7px; }
+  .telegram-copy p { font-size: .76rem; }
+  .resource-actions { gap: 8px; }
+  .resource-actions { width: min(100%, 390px); justify-self: center; align-self: start; margin-top: 0; }
+  .telegram-button { min-height: 36px; }
+}
+
+@media (min-width: 761px) and (max-height: 850px) {
+  .resource-shell { padding: 30px 0; }
+  .resource-copy .profile { width: 112px; height: 112px; margin-bottom: 24px; }
+}
