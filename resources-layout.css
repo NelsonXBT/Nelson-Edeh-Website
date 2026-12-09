@@ -126,7 +126,7 @@ body { background: var(--midnight-charcoal); color: var(--warm-ivory); }
   line-height: 1.55 !important;
   letter-spacing: normal !important;
   text-align: left !important;
-  white-space: normal !important;
+  white-space: pre-line !important;
   overflow-wrap: anywhere !important;
 }
 

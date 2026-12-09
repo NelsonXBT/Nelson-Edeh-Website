@@ -54,9 +54,14 @@
       telegram.setAttribute('aria-label', `View ${resource.title} prompts on Telegram`);
       const kitEmbed = document.querySelector('.kit-embed');
       if (kitEmbed && window.MutationObserver) {
-        const confirmationMessage = 'Thanks! Check your inbox for a confirmation email. Click the confirmation link to access your prompts.';
+        const confirmationMessage = [
+          'Thanks for signing up!',
+          'Please check your inbox for a confirmation email from me. Click the confirmation button in that email to verify your address and complete your subscription to The Inner Room.',
+          "If you don't see the email, check your spam or promotions folder."
+        ].join('\n\n');
         const updateConfirmation = () => {
-          const success = kitEmbed.querySelector('.formkit-alert-success');
+          const currentEmbed = document.querySelector('.kit-embed');
+          const success = currentEmbed?.querySelector('.formkit-alert-success');
           if (!success || success.textContent.trim() === confirmationMessage) return;
           success.textContent = confirmationMessage;
           success.setAttribute('role', 'status');
@@ -64,7 +69,8 @@
           success.setAttribute('aria-atomic', 'true');
         };
         const updateSubmitLabel = () => {
-          const submit = kitEmbed.querySelector('.formkit-submit');
+          const currentEmbed = document.querySelector('.kit-embed');
+          const submit = currentEmbed?.querySelector('.formkit-submit');
           if (!submit) return;
           const label = submit.querySelector('span') || submit;
           if (submit.tagName === 'INPUT') submit.value = 'Join My Inner Room';
@@ -85,7 +91,7 @@
         };
         const updateKitForm = () => { updateConfirmation(); updateSubmitLabel(); };
         const kitObserver = new MutationObserver(updateKitForm);
-        kitObserver.observe(kitEmbed, { childList: true, characterData: true, attributes: true, subtree: true, attributeFilter: ['class'] });
+        kitObserver.observe(document.body, { childList: true, characterData: true, attributes: true, subtree: true, attributeFilter: ['class'] });
         updateKitForm();
       }
       return;
