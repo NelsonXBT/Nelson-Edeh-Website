@@ -46,7 +46,21 @@
       }
       const heading = document.querySelector('#resource-heading');
       if (heading) heading.textContent = resource.heading;
-      document.querySelector('#resource-description').textContent = resource.description;
+      const description = document.querySelector('#resource-description');
+      const descriptionHighlight = resource.descriptionHighlight;
+      if (descriptionHighlight && resource.description.includes(descriptionHighlight)) {
+        const start = resource.description.indexOf(descriptionHighlight);
+        const highlightedText = document.createElement('span');
+        highlightedText.className = 'description-highlight';
+        highlightedText.textContent = descriptionHighlight;
+        description.replaceChildren(
+          document.createTextNode(resource.description.slice(0, start)),
+          highlightedText,
+          document.createTextNode(resource.description.slice(start + descriptionHighlight.length))
+        );
+      } else {
+        description.textContent = resource.description;
+      }
       const telegram = document.querySelector('#telegram-link');
       telegram.href = resource.telegramUrl;
       telegram.setAttribute('aria-label', `View ${resource.title} prompts on Telegram`);

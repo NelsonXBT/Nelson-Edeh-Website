@@ -1,4 +1,6 @@
 /* Shared resource-page layout */
+html { scroll-behavior: smooth; }
+
 :root {
   --brand-gold: #C99A45;
   --brand-gold-light: #E6BD70;
@@ -17,6 +19,10 @@ body { background: var(--midnight-charcoal); color: var(--warm-ivory); }
   margin: 0 auto;
   padding: 18px 0;
   border-bottom: 1px solid var(--border-grey);
+}
+
+.mobile-inner-room-link {
+  display: none;
 }
 
 .resource-brand {
@@ -69,6 +75,7 @@ body { background: var(--midnight-charcoal); color: var(--warm-ivory); }
 .video-thumbnail[hidden],
 .video-thumbnail-wrap[hidden] { display: none !important; }
 .resource-copy .description { max-width: 560px; color: var(--warm-ivory); font-size: 1rem; font-weight: 500; line-height: 1.65; margin: 18px 0 0; }
+.description-highlight { color: var(--brand-gold-light); font-weight: 650; }
 
 .resource-actions { display: grid; gap: 14px; width: min(100%, 430px); justify-self: center; }
 .signup-card,
@@ -136,9 +143,14 @@ body { background: var(--midnight-charcoal); color: var(--warm-ivory); }
 footer { min-height: 62px; border-top: 1px solid var(--border-grey); display: flex; align-items: center; justify-content: center; color: var(--muted-text); font-size: .76rem; }
 
 @media (max-width: 760px) {
-  .resource-brand-header { width: calc(100% - 32px); padding: 13px 0; }
-  .resource-brand > img { width: 52px; height: 52px; }
-  .resource-brand-copy strong { font-size: 1.02rem; }
+  .resource-brand-header { width: calc(100% - 32px); padding: 13px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .resource-brand { min-width: 0; gap: 8px; }
+  .resource-brand > img { width: 48px; height: 48px; flex: 0 0 auto; }
+  .resource-brand-copy { min-width: 0; }
+  .resource-brand-copy strong { font-size: 1rem; white-space: nowrap; }
+  .mobile-inner-room-link { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; min-height: 34px; padding: 7px 9px; border: 1px solid var(--brand-gold); border-radius: 6px; background: var(--brand-gold); color: #171717; font-size: .69rem; font-weight: 650; line-height: 1.1; white-space: nowrap; }
+  .mobile-inner-room-link:focus-visible { outline: 2px solid var(--brand-gold-light); outline-offset: 2px; }
+  #inner-room-signup { scroll-margin-top: 16px; }
   .resource-brand-copy small { font-size: .68rem; }
   .resource-shell { width: calc(100% - 32px); min-height: 0; grid-template-columns: minmax(0,1fr); gap: 20px; padding: 24px 0 30px; }
   .resource-copy,
