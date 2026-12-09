@@ -1,0 +1,98 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, Arial, sans-serif;
+  background: #151719;
+  color: #F3F0E9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 0;
+  max-width: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: #151719;
+}
+
+.welcome-page {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: clamp(28px, 7vh, 76px) 20px;
+}
+
+.welcome-content {
+  width: min(100%, 680px);
+  min-width: 0;
+  text-align: center;
+}
+
+.welcome-content h1 {
+  margin: 0;
+  color: #F3F0E9;
+  font-size: clamp(2.35rem, 7.5vw, 4.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+
+.welcome-subheading {
+  margin: clamp(14px, 2.5vh, 22px) 0 0;
+  color: #E6BD70;
+  font-size: clamp(1.15rem, 3.6vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+
+.welcome-divider {
+  width: 44px;
+  height: 1px;
+  margin: clamp(26px, 5vh, 42px) auto clamp(22px, 4vh, 34px);
+  background: #34393D;
+}
+
+.welcome-closing {
+  margin: 0;
+  color: #A6A9AC;
+  font-size: clamp(1rem, 2.5vw, 1.12rem);
+  line-height: 1.6;
+}
+
+.welcome-signature {
+  margin: 14px 0 0;
+  color: #F3F0E9;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+@media (max-width: 360px) {
+  .welcome-page {
+    padding-inline: 18px;
+  }
+
+  .welcome-content h1 {
+    font-size: clamp(2.15rem, 11vw, 2.6rem);
+  }
+}
