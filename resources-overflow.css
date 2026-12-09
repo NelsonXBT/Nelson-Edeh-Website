@@ -8,7 +8,7 @@
 }
 
 html {
-  overflow-x: clip;
+  overscroll-behavior-x: none;
 }
 
 :where(.resource-page, .library-page) {
