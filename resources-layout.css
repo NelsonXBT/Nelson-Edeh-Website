@@ -155,7 +155,6 @@ footer { min-height: 62px; border-top: 1px solid var(--border-grey); display: fl
   .desktop-description { display: none; }
   .mobile-description { display: block; }
   .inner-room-invite { display: block; margin-top: 16px; padding: 2px 0 2px 12px; border-left: 2px solid var(--brand-gold); }
-  .inner-room-eyebrow { color: var(--brand-gold); font-size: .59rem; font-weight: 700; letter-spacing: .14em; margin: 0 0 5px; }
   .inner-room-invite h2 { color: var(--warm-ivory); font-size: 1rem; line-height: 1.35; letter-spacing: -.015em; margin: 0 0 5px; }
   .inner-room-description { color: var(--muted-text); font-size: .78rem; line-height: 1.5; margin: 0 0 7px; }
   .inner-room-discover-link { display: inline-flex; align-items: center; gap: 5px; color: var(--brand-gold-light); font-size: .76rem; font-weight: 600; }
