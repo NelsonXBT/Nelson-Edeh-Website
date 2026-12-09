@@ -4,7 +4,7 @@ const path = require('node:path');
 const root = __dirname;
 const resources = JSON.parse(fs.readFileSync(path.join(root, 'resources.json'), 'utf8'));
 const template = fs.readFileSync(path.join(root, 'resource-template.html'), 'utf8');
-const SHARED_KIT_UID = '7b5a292c1d';
+const SHARED_KIT_UID = 'bee8dacc5f';
 const slugs = new Set();
 
 function getYouTubeVideoId(value) {
@@ -41,10 +41,13 @@ for (const resource of resources) {
       throw new Error(`Non-video thumbnail file was not found: ${resource.thumbnail}`);
     }
   }
+  if (typeof resource.telegramUrl !== 'string' || !resource.telegramUrl.trim()) {
+    throw new Error(`Add a Telegram channel or post URL for ${resource.slug}`);
+  }
   let telegramUrl;
-  try { telegramUrl = new URL(resource.telegramUrl); } catch { throw new Error(`Add a valid Telegram post URL for ${resource.slug}`); }
-  if (telegramUrl.protocol !== 'https:' || !['t.me', 'www.t.me'].includes(telegramUrl.hostname) || telegramUrl.pathname.split('/').filter(Boolean).length < 2) {
-    throw new Error(`Add the exact Telegram post URL for ${resource.slug}`);
+  try { telegramUrl = new URL(resource.telegramUrl); } catch { throw new Error(`Add a valid Telegram URL for ${resource.slug}`); }
+  if (telegramUrl.protocol !== 'https:' || !['t.me', 'www.t.me'].includes(telegramUrl.hostname) || telegramUrl.username || telegramUrl.password || !telegramUrl.pathname.split('/').filter(Boolean).length) {
+    throw new Error(`Add a valid Telegram channel or post URL for ${resource.slug}`);
   }
   if (resource.description !== undefined && typeof resource.description !== 'string') throw new Error(`description must be text for ${resource.slug}`);
   if (resource.mobileDescription !== undefined && typeof resource.mobileDescription !== 'string') throw new Error(`mobileDescription must be text for ${resource.slug}`);

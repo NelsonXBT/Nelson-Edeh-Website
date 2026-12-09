@@ -2,7 +2,7 @@
 
 This site uses static HTML, CSS and vanilla JavaScript. Add video details to `resources.json`, then run `node build-resources.js`. The script creates each published `/<slug>/` page from `resource-template.html`. `resources.js` reads the catalog to show the right title, thumbnail, video player and Telegram destination, and updates the searchable `/resources/` library.
 
-The resource design, Nelson Edeh header, Telegram card, Inner Room card, Kit form and responsive styles are shared. Every page uses the same Kit form UID (`7b5a292c1d`); never add a Kit form ID to a resource entry or create a form for an individual video. The welcome page at `/welcome/` is separate and remains unchanged.
+The resource design, Nelson Edeh header, Telegram card, Inner Room card, Kit form and responsive styles are shared. Every page uses the same Kit form UID (`bee8dacc5f`); never add a Kit form ID to a resource entry or create a form for an individual video. The welcome page at `/welcome/` is separate and remains unchanged.
 
 ## Publish a new video
 
@@ -49,4 +49,4 @@ Non-video resources can still use a locally hosted WebP thumbnail. Put the image
 
 ## Shared Kit form
 
-All resource pages use the existing Inner Room inline Kit embed (`7b5a292c1d`) through the shared template. Kit continues to handle subscription collection and its existing confirmation behavior. The resource builder always inserts this same UID; no per-video Kit configuration is needed. Prompt access remains available through the resource-specific Telegram button.
+All resource pages use the existing Inner Room inline Kit embed (`bee8dacc5f`) through the shared template. Kit continues to handle subscription collection and its existing confirmation behavior. The resource builder always inserts this same UID; no per-video Kit configuration is needed. Prompt access remains available through the resource-specific Telegram button.

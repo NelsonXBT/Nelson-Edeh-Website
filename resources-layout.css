@@ -106,8 +106,8 @@ body { background: var(--midnight-charcoal); color: var(--warm-ivory); }
   border-radius: 6px !important;
 }
 .signup-card .kit-embed .formkit-submit:focus-visible { outline: 2px solid var(--brand-gold); outline-offset: 2px; }
-.signup-card .kit-embed .formkit-form[data-uid="7b5a292c1d"][min-width~="700"] [data-style="clean"],
-.signup-card .kit-embed .formkit-form[data-uid="7b5a292c1d"][min-width~="800"] [data-style="clean"] { padding: 12px 10px 10px !important; }
+.signup-card .kit-embed .formkit-form[data-uid="bee8dacc5f"][min-width~="700"] [data-style="clean"],
+.signup-card .kit-embed .formkit-form[data-uid="bee8dacc5f"][min-width~="800"] [data-style="clean"] { padding: 12px 10px 10px !important; }
 .privacy-note { color: var(--muted-text); font-size: .75rem; line-height: 1.5; margin: 10px 0 0; }
 
 .signup-card .kit-embed .formkit-alert.formkit-alert-success {
@@ -176,8 +176,8 @@ footer { min-height: 62px; border-top: 1px solid var(--border-grey); display: fl
   .email-heading h2 { font-size: 1.05rem; }
   .email-heading > p { font-size: .77rem; }
   .email-reminder { font-size: .72rem; }
-  .signup-card .kit-embed .formkit-form[data-uid="7b5a292c1d"][min-width~="700"] [data-style="clean"],
-  .signup-card .kit-embed .formkit-form[data-uid="7b5a292c1d"][min-width~="800"] [data-style="clean"] { padding: 8px !important; }
+  .signup-card .kit-embed .formkit-form[data-uid="bee8dacc5f"][min-width~="700"] [data-style="clean"],
+  .signup-card .kit-embed .formkit-form[data-uid="bee8dacc5f"][min-width~="800"] [data-style="clean"] { padding: 8px !important; }
   .signup-card .kit-embed .formkit-alert.formkit-alert-success { margin: 6px 0 !important; padding: 11px 12px !important; font-size: .86rem !important; }
   .telegram-card { padding: 12px; row-gap: 8px; }
   .telegram-copy { padding-right: 38px; }
