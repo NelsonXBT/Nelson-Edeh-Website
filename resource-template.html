@@ -13,35 +13,46 @@
   <link rel="icon" href="/assets/Nelson-edeh-favicon.png">
 </head>
 <body>
+  <header class="resource-brand-header">
+    <a class="resource-brand" href="/" aria-label="Nelson Edeh homepage">
+      <img src="/assets/Nelson Edeh PFP Profile.jpg" alt="">
+      <span class="resource-brand-copy"><strong>Nelson Edeh</strong></span>
+    </a>
+  </header>
   <main class="resource-shell" data-resource-slug="{{SLUG}}">
-    <section class="resource-copy" aria-labelledby="resource-heading">
-      <a href="/" aria-label="Nelson Edeh homepage"><img class="profile" src="/assets/Nelson Edeh PFP Profile.jpg" alt="Nelson Edeh"></a>
+    <section class="resource-copy" aria-label="Video details">
+      <section class="video-identification" aria-labelledby="video-title">
+        <p class="video-eyebrow">PROMPTS FOR THIS VIDEO</p>
+        <h1 id="video-title">Video title</h1>
+        <div id="video-thumbnail-wrap" class="video-thumbnail-wrap" hidden>
+          <button id="video-thumbnail-link" class="video-thumbnail-link" type="button" aria-label="Play this video" hidden><img id="video-thumbnail" src="" alt=""><span class="video-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></span></button>
+          <img id="video-thumbnail-static" class="video-thumbnail" src="" alt="" hidden>
+        </div>
+      </section>
       <p id="resource-description" class="description">I'm glad you're here. If you'd like to get the prompts used in this video, you have two simple options. Choose whichever works best for you.</p>
-      <div class="resource-instructions">
-        <section class="instruction-option">
-          <p class="instruction-label"><span class="instruction-number">01 —</span> Get prompts by email</p>
-          <p>Enter your name and email to receive the prompt document. After confirming your subscription, you'll be redirected to it. I'll also use your email to share future resources and updates. You can unsubscribe anytime.</p>
-        </section>
-        <section class="instruction-option">
-          <p class="instruction-label"><span class="instruction-number">02 —</span> Get prompts on Telegram</p>
-          <p>Join my Telegram community to access the prompts from this video and discover more resources.</p>
-        </section>
-      </div>
-      <p class="instruction-closing">Both options give you access to the prompts. The choice is entirely yours.</p>
     </section>
     <section class="resource-actions" aria-label="Get the resources">
-      <div class="signup-card">
-        <div class="kit-embed"><script async data-uid="{{KIT_UID}}" src="https://nelson-edeh.kit.com/{{KIT_UID}}/index.js"></script></div>
-        <p class="privacy-note">Your details stay private. Unsubscribe at any time.</p>
-      </div>
       <div class="telegram-card">
         <div class="telegram-icon" aria-hidden="true"><i></i></div>
-        <div class="telegram-copy"><h2>Prefer Telegram?</h2><p>Get the prompts directly on Telegram and join the community for more resources, tutorials and updates.</p></div>
-        <a id="telegram-link" class="telegram-button" href="{{TELEGRAM_URL}}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.2 18.5 20c-.25 1.12-.91 1.4-1.84.87l-5.1-3.76-2.46 2.37c-.27.27-.5.5-1.02.5l.36-5.2 9.47-8.55c.41-.36-.09-.56-.63-.2L5.57 13.4.52 11.82c-1.1-.35-1.12-1.1.23-1.64L20.5 2.56c.92-.34 1.73.22 1.3 1.64Z"/></svg>Get Prompt on Telegram</a>
+        <div class="telegram-copy"><h2>Get the prompts on Telegram</h2><p>Get the prompts from this video directly on Telegram. Join the community to discover more resources, tutorials and updates.</p></div>
+        <span class="telegram-free-label">FREE</span>
+        <a id="telegram-link" class="telegram-button" href="{{TELEGRAM_URL}}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8 4.2 18.5 20c-.25 1.12-.91 1.4-1.84.87l-5.1-3.76-2.46 2.37c-.27.27-.5.5-1.02.5l.36-5.2 9.47-8.55c.41-.36-.09-.56-.63-.2L5.57 13.4.52 11.82c-1.1-.35-1.12-1.1.23-1.64L20.5 2.56c.92-.34 1.73.22 1.3 1.64Z"/></svg>Get Prompts on Telegram</a>
+      </div>
+      <div class="signup-card">
+        <span class="email-free-label">FREE</span>
+        <div class="email-heading">
+          <h2>Join My Inner Room</h2>
+          <p>Get thoughtful, practical ideas from me on building with AI, creative tools, useful resources, emerging opportunities and discoveries that can help you grow your skills, create better work and advance professionally.</p>
+          <p>I'll occasionally share exclusive resources, useful insights and updates directly with you. No unnecessary emails, just things I discover and genuinely believe are worth your time.</p>
+        </div>
+        <p class="email-reminder">Use the email address you check regularly so you don't miss anything.</p>
+        <div class="kit-embed"><script async data-uid="{{KIT_UID}}" src="https://nelson-edeh.kit.com/{{KIT_UID}}/index.js"></script></div>
+        <p class="privacy-note">Free to join. Unsubscribe whenever you want.</p>
       </div>
     </section>
   </main>
-  <footer><a href="/">Nelson Edeh</a><span>Practical resources for creative work.</span></footer>
+  <footer><span>© <span data-current-year></span> Nelson Edeh. All rights reserved.</span></footer>
   <script src="/resources.js" defer></script>
+  <script src="/copyright-year.js"></script>
 </body>
 </html>

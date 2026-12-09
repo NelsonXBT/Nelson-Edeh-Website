@@ -4,13 +4,17 @@
 
 :root{
 
-    --accent:#9A5A24;
+    --accent:#C99A45;
+
+    --accent-light:#E6BD70;
+
+    --accent-deep:#A9782D;
 
     --text:#171717;
 
-    --muted:#6B6B6B;
+    --muted:#737373;
 
-    --border:#EBEBEB;
+    --border:#E5E5E3;
 
     --bg:#F8F8F7;
 
@@ -119,7 +123,7 @@ body::after{
 
     background:radial-gradient(circle,
 
-        rgba(154,90,36,.035),
+        rgba(201,154,69,.02),
 
         transparent 75%);
 
@@ -160,7 +164,7 @@ footer{
 
     object-fit:cover;
 
-    border:1px solid rgba(0,0,0,.08);
+    border:1px solid var(--border);
 
     box-shadow:
 
@@ -192,7 +196,7 @@ height:380px;
 
 background:radial-gradient(circle,
 
-rgba(154,90,36,.05),
+rgba(201,154,69,.025),
 
 transparent 72%);
 
@@ -220,7 +224,7 @@ font-size:16px;
 
 font-weight:500;
 
-color:#7B7B7B;
+color:var(--muted);
 
 }
 
@@ -231,7 +235,7 @@ color:#7B7B7B;
 
     font-weight:600;
 
-    color:var(--accent);
+    color:var(--accent-deep);
 
     letter-spacing:.2px;
 
@@ -256,7 +260,7 @@ color:#7B7B7B;
 
     font-size:16px;
 
-    color:#555;
+    color:var(--muted);
 
 }
 
@@ -264,13 +268,13 @@ color:#7B7B7B;
 
     font-size:15px;
 
-    color:var(--accent);
+    color:var(--accent-deep);
 
 }
 
 .hero-email a{
 
-    color:#444;
+    color:var(--muted);
 
     transition:.25s;
 
@@ -280,9 +284,9 @@ color:#7B7B7B;
 
 .hero-email a:hover{
 
-    color:var(--accent);
+    color:var(--accent-deep);
 
-    border-color:var(--accent);
+    border-color:var(--accent-deep);
 
 }
 
@@ -332,19 +336,21 @@ color:#7B7B7B;
 
 .btn-primary{
 
-    background:linear-gradient(90deg,var(--accent),#c17a3f);
+    background:var(--accent);
 
-    color:#fff;
+    color:var(--text);
 
-    box-shadow:0 8px 22px rgba(154,90,36,.25);
+    box-shadow:0 5px 16px rgba(23,23,23,.10);
 
 }
 
 .btn-primary:hover{
 
-    transform:translateY(-3px);
+    background:var(--accent-light);
 
-    box-shadow:0 14px 30px rgba(154,90,36,.32);
+    transform:translateY(-2px);
+
+    box-shadow:0 8px 20px rgba(23,23,23,.12);
 
 }
 
@@ -362,9 +368,9 @@ color:#7B7B7B;
 
     transform:translateY(-3px);
 
-    border-color:var(--accent);
+    border-color:var(--accent-deep);
 
-    color:var(--accent);
+    color:var(--accent-deep);
 
 }
 
@@ -450,7 +456,7 @@ color:#7B7B7B;
     max-width:760px;
     margin:0 auto 28px;
     font-size:18px;
-    color:#444;
+    color:var(--muted);
     line-height:1.6;
 
 }
@@ -493,15 +499,7 @@ margin-top:10px;
 
 border-radius:50px;
 
-background:linear-gradient(
-
-90deg,
-
-var(--accent),
-
-#f2b47c
-
-);
+background:var(--accent);
 
 }
 
@@ -550,7 +548,7 @@ var(--accent),
 
     letter-spacing:-1px;
 
-    color:var(--accent);
+    color:var(--accent-deep);
 
 }
 
@@ -599,7 +597,7 @@ var(--accent),
     border:none;
 
     background:#FFFFFF;
-    border:1px solid rgba(0,0,0,.05);
+    border:1px solid var(--border);
 
     backdrop-filter:blur(18px);
 
@@ -676,7 +674,7 @@ gap:6px;
 
 font-weight:600;
 
-color:var(--accent);
+color:var(--accent-deep);
 
 transition:.25s;
 
@@ -698,7 +696,7 @@ transition:.25s;
 
     background:#FFFFFF;
 
-    border:1px solid rgba(0,0,0,.05);
+    border:1px solid var(--border);
 
     border-radius:22px;
 
@@ -760,7 +758,7 @@ transition:.25s;
 
     font-weight:600;
 
-    color:var(--accent);
+    color:var(--accent-deep);
 
     transition:.25s;
 
@@ -792,7 +790,7 @@ transition:.25s;
 
     background:#FFFFFF;
 
-border:1px solid rgba(0,0,0,.05);
+border:1px solid var(--border);
 
     border-radius:24px;
 
@@ -811,7 +809,7 @@ border:1px solid rgba(0,0,0,.05);
 }
 
 .nadidove-films{
-    color:var(--accent);
+    color:var(--accent-deep);
     font-weight: 1000;
 }
 
@@ -1005,7 +1003,7 @@ transform:translateY(-6px);
 
 .film-content span{
 
-    color:var(--accent);
+    color:var(--accent-deep);
 
     font-size:11px;
 
@@ -1062,13 +1060,13 @@ transform:translateY(-6px);
 
     font-weight:700;
 
-    color:var(--accent);
+    color:var(--accent-deep);
 
 }
 
 .film a{
 
-    color:var(--accent);
+    color:var(--accent-deep);
     font-weight:700;
 
 }
@@ -1087,7 +1085,7 @@ transform:translateY(-6px);
 
     font-weight:600;
 
-    color:var(--accent);
+    color:var(--accent-deep);
 
 }
 
@@ -1236,7 +1234,7 @@ transform:translateY(-6px);
 
     background:#FFFFFF;
 
-    border:1px solid rgba(0,0,0,.05);
+    border:1px solid var(--border);
 
     border-radius:28px;
 
@@ -1280,41 +1278,33 @@ transform:translateY(-6px);
 
 footer{
 
-    margin-top:100px;
-
-    padding:55px 0;
+    min-height:62px;
+    margin-top:30px;
+    padding:0 16px;
 
     background:transparent;
-
+    border-top:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:center;
     text-align:center;
+    color:var(--muted);
+    font-size:.76rem;
 
 }
 
 footer::before{
 
-    content:"";
-
-    display:block;
-
-    width:70px;
-
-    height:1px;
-
-    background:rgba(0,0,0,.08);
-
-    margin:0 auto 28px;
+    content:none;
 
 }
 
 footer p{
 
-    color:#7A7A7A;
-
-    font-size:15px;
-
-    font-weight:500;
-
-    letter-spacing:.2px;
+    color:var(--muted);
+    font-size:inherit;
+    font-weight:400;
+    letter-spacing:0;
 
 }
 
@@ -1430,7 +1420,7 @@ footer p{
 
     line-height:1.5;
 
-    color:#7B7B7B;
+    color:var(--muted);
 
     max-width:320px;
 
@@ -1441,21 +1431,26 @@ footer p{
 .hero-subline{
 
     font-size:13px;
+    max-width:100%;
+    padding:0 8px;
+    line-height:1.5;
+    text-align:center;
 
 }
 
 .hero-cta{
     display:flex;
-    flex-direction:row !important;
+    flex-direction:row;
     justify-content:center;
     align-items:center;
-    flex-wrap:nowrap !important;
+    flex-wrap:wrap;
     gap:10px;
 }
 
 .hero-cta .btn{
-    flex:0 0 auto;
-    width:145px;
+    flex:0 1 145px;
+    width:min(145px, calc(50vw - 28px));
+    min-width:0;
     padding:11px 16px;
     white-space:nowrap;
     font-size:14px;
@@ -1627,10 +1622,16 @@ section{
 
 .authority-strip{
 
-    gap:26px 40px;
+    width:100%;
+    gap:24px 18px;
 
     padding:26px 0;
 
+}
+
+.stat-item{
+    flex:1 1 130px;
+    min-width:0;
 }
 
 .stat-number{
@@ -1683,9 +1684,8 @@ body::after{
 
 footer{
 
-    margin-top:40px;
-
-    padding:30px 0;
+    margin-top:30px;
+    padding:0 16px;
 
     background:transparent;
 

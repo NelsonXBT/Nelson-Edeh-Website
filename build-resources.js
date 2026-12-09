@@ -10,7 +10,7 @@ for (const resource of resources) {
   if (slugs.has(resource.slug)) throw new Error(`Duplicate resource slug: ${resource.slug}`);
   slugs.add(resource.slug);
   if (!['published', 'draft'].includes(resource.status)) throw new Error(`Invalid status for ${resource.slug}`);
-  if (!resource.title || typeof resource.heading !== 'string' || typeof resource.description !== 'string') throw new Error(`Missing required content for ${resource.slug}`);
+  if (!resource.title || !resource.videoTitle || typeof resource.heading !== 'string' || typeof resource.description !== 'string') throw new Error(`Missing required content for ${resource.slug}`);
 }
 for (const resource of resources.filter((item) => item.status === 'published')) {
   const directory = path.join(root, resource.slug);
