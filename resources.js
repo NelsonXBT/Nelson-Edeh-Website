@@ -1,33 +1,62 @@
 (() => {
   const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const getYouTubeVideoId = (value) => {
+    try {
+      const url = new URL(value);
+      if (url.protocol !== 'https:') return '';
+      let id = '';
+      if (url.hostname === 'youtu.be') id = url.pathname.split('/').filter(Boolean)[0] || '';
+      else if (url.hostname === 'youtube.com' || url.hostname.endsWith('.youtube.com')) id = url.searchParams.get('v') || url.pathname.split('/').filter(Boolean).pop() || '';
+      return /^[\w-]{11}$/.test(id) ? id : '';
+    } catch { return ''; }
+  };
+  const setYouTubeThumbnail = (image, videoId) => {
+    const qualities = ['maxresdefault', 'sddefault', 'hqdefault', 'mqdefault', 'default'];
+    let index = 0;
+    const loadNext = () => {
+      if (index >= qualities.length) { image.hidden = true; return; }
+      image.hidden = false;
+      image.src = `https://img.youtube.com/vi/${videoId}/${qualities[index++]}.jpg`;
+    };
+    image.addEventListener('error', loadNext);
+    image.addEventListener('load', () => {
+      // YouTube may return a 120×90 placeholder with HTTP 200 when a larger
+      // thumbnail is unavailable. Treat it as a miss and try the next size.
+      if (index < qualities.length && image.naturalWidth <= 120 && image.naturalHeight <= 90) loadNext();
+    });
+    loadNext();
+  };
   fetch('/resources.json').then((response) => { if (!response.ok) throw new Error('Resource catalog unavailable'); return response.json(); }).then((resources) => {
-    const published = resources.filter((resource) => resource.status === 'published');
+    const published = resources.filter((resource) => (resource.status || 'published') === 'published');
     const page = document.querySelector('[data-resource-slug]');
     if (page) {
       const resource = published.find((item) => item.slug === page.dataset.resourceSlug);
       if (!resource) { document.querySelector('main').innerHTML = '<div class="resource-copy"><h1>Resource not found</h1><p class="description">This resource may have moved or is not published.</p><a class="telegram-button" href="/resources/">Browse all resources</a></div>'; return; }
-      document.title = `${resource.title} | Nelson Edeh`;
-      document.querySelector('meta[name="description"]').content = resource.description;
-      document.querySelector('#video-title').textContent = resource.videoTitle;
-      if (resource.videoThumbnail) {
+      const videoId = getYouTubeVideoId(resource.videoUrl);
+      const isVideo = Boolean(videoId);
+      const resourceTitle = isVideo ? resource.videoTitle : resource.title;
+      const defaultDescription = isVideo
+        ? 'The prompts from this video are available in the Telegram post below.'
+        : 'Open the Telegram post below to access this resource.';
+      const resourceDescription = typeof resource.description === 'string' && resource.description.trim() ? resource.description : defaultDescription;
+      document.title = `${resourceTitle} | Nelson Edeh`;
+      document.querySelector('meta[name="description"]').content = resourceDescription;
+      document.querySelector('#video-title').textContent = isVideo ? resource.videoTitle : resource.title;
+      const eyebrow = document.querySelector('.video-eyebrow');
+      if (eyebrow) eyebrow.textContent = isVideo ? 'PROMPTS FOR THIS VIDEO' : 'RESOURCE';
+      const thumbnailPath = isVideo ? '' : resource.thumbnail;
+      if (isVideo || thumbnailPath) {
         const thumbnailWrap = document.querySelector('#video-thumbnail-wrap');
         const thumbnailLink = document.querySelector('#video-thumbnail-link');
         const thumbnail = document.querySelector('#video-thumbnail');
         const staticThumbnail = document.querySelector('#video-thumbnail-static');
         thumbnailWrap.hidden = false;
-        if (resource.videoUrl) {
-          thumbnail.src = resource.videoThumbnail;
+        if (isVideo) {
           thumbnail.alt = `${resource.videoTitle} thumbnail`;
           thumbnailLink.setAttribute('aria-label', `Play ${resource.videoTitle}`);
           thumbnailLink.hidden = false;
+          setYouTubeThumbnail(thumbnail, videoId);
           thumbnailLink.addEventListener('click', () => {
-            let videoId = '';
-            try {
-              const videoUrl = new URL(resource.videoUrl);
-              if (videoUrl.hostname === 'youtu.be') videoId = videoUrl.pathname.slice(1).split('/')[0];
-              else if (videoUrl.hostname.endsWith('youtube.com')) videoId = videoUrl.searchParams.get('v') || videoUrl.pathname.split('/').filter(Boolean).pop() || '';
-            } catch {}
-            if (!/^[\w-]{11}$/.test(videoId)) return;
             const player = document.createElement('iframe');
             player.className = 'video-player';
             player.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
@@ -39,19 +68,19 @@
             document.querySelector('#video-thumbnail-wrap').append(player);
           }, { once: true });
         } else {
-          staticThumbnail.src = resource.videoThumbnail;
-          staticThumbnail.alt = `${resource.videoTitle} thumbnail`;
+          staticThumbnail.src = thumbnailPath;
+          staticThumbnail.alt = `${resource.title} thumbnail`;
           staticThumbnail.hidden = false;
         }
       }
       const heading = document.querySelector('#resource-heading');
       if (heading) heading.textContent = resource.heading;
-      document.querySelector('#resource-description').textContent = resource.description;
+      document.querySelector('#resource-description').textContent = resourceDescription;
       const mobileDescription = document.querySelector('#resource-mobile-description');
-      if (mobileDescription) mobileDescription.textContent = resource.mobileDescription || resource.description;
+      if (mobileDescription) mobileDescription.textContent = resource.mobileDescription || resourceDescription;
       const telegram = document.querySelector('#telegram-link');
       telegram.href = resource.telegramUrl;
-      telegram.setAttribute('aria-label', `View ${resource.title} prompts on Telegram`);
+      telegram.setAttribute('aria-label', `View ${resourceTitle} prompts on Telegram`);
       const kitEmbed = document.querySelector('.kit-embed');
       if (kitEmbed && window.MutationObserver) {
         const confirmationMessage = [
@@ -101,8 +130,17 @@
     const empty = document.querySelector('#empty-results');
     const render = () => {
       const query = search.value.trim().toLowerCase();
-      const matches = published.filter((item) => `${item.title} ${item.description} ${item.heading}`.toLowerCase().includes(query));
-      grid.innerHTML = matches.map((item) => `<a class="resource-card" href="/${encodeURIComponent(item.slug)}/"><div class="resource-thumb">${(item.thumbnail || item.videoThumbnail) ? `<img src="${escapeHtml(item.thumbnail || item.videoThumbnail)}" alt="">` : '<span>VIDEO RESOURCE</span>'}</div><div class="resource-card-body"><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.description)}</p><span class="card-link">Get the resources →</span></div></a>`).join('');
+      const matches = published.filter((item) => `${item.title || item.videoTitle} ${item.videoTitle || ''} ${item.description || ''}`.toLowerCase().includes(query));
+      grid.innerHTML = matches.map((item) => {
+        const videoId = getYouTubeVideoId(item.videoUrl);
+        const title = videoId ? item.videoTitle : item.title;
+        const description = item.description || (videoId ? 'Get the prompts and resources from this video.' : 'Open this resource to access the related materials.');
+        const imageMarkup = videoId
+          ? `<img data-youtube-id="${escapeHtml(videoId)}" alt="">`
+          : `<img src="${escapeHtml(item.thumbnail || '')}" alt="">`;
+        return `<a class="resource-card" href="/${encodeURIComponent(item.slug)}/"><div class="resource-thumb">${imageMarkup}</div><div class="resource-card-body"><h2>${escapeHtml(title)}</h2><p>${escapeHtml(description)}</p><span class="card-link">Get the resources →</span></div></a>`;
+      }).join('');
+      grid.querySelectorAll('img[data-youtube-id]').forEach((image) => setYouTubeThumbnail(image, image.dataset.youtubeId));
       empty.hidden = matches.length > 0;
     };
     search.addEventListener('input', render); render();
