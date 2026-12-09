@@ -1,0 +1,130 @@
+/* Shared width safeguards for resource pages and the resource library. */
+:where(.resource-page, .library-page),
+:where(.resource-page, .library-page) *,
+:where(.resource-page, .library-page) *::before,
+:where(.resource-page, .library-page) *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  overflow-x: clip;
+}
+
+:where(.resource-page, .library-page) {
+  width: 100%;
+  max-width: 100%;
+}
+
+:where(.resource-page, .library-page) :is(img, video, iframe) {
+  max-width: 100%;
+}
+
+:where(.resource-page, .library-page) :is(h1, h2, h3, p, a, span) {
+  overflow-wrap: anywhere;
+}
+
+.resource-page .resource-shell,
+.resource-page .resource-copy,
+.resource-page .resource-actions,
+.resource-page .signup-card,
+.resource-page .telegram-card,
+.resource-page .video-thumbnail-wrap,
+.resource-page .kit-embed,
+.resource-page .kit-embed .formkit-form,
+.library-page .library-header,
+.library-page .library-main,
+.library-page .resource-grid,
+.library-page .resource-card,
+.library-page .resource-card-body,
+.library-page .search-wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.library-page .search-wrap {
+  width: min(440px, 100%);
+}
+
+.library-page .search-wrap svg {
+  flex: 0 0 auto;
+}
+
+.library-page .search-wrap input {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+
+.resource-page .kit-embed,
+.resource-page .kit-embed * {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.resource-page .kit-embed iframe,
+.resource-page .kit-embed form,
+.resource-page .kit-embed .formkit-form {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+.resource-page .kit-embed :is(input, select, textarea, button) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 760px) {
+  .resource-page .resource-brand-header {
+    width: calc(100% - 24px);
+    max-width: 100%;
+  }
+
+  .resource-page .resource-brand,
+  .resource-page .mobile-inner-room-link {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .resource-page .video-thumbnail,
+  .resource-page .video-thumbnail-link,
+  .resource-page .video-thumbnail-link img,
+  .resource-page .video-player {
+    max-width: 100%;
+  }
+
+  .resource-page .kit-embed .formkit-fields {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+
+  .resource-page .kit-embed .formkit-field,
+  .resource-page .kit-embed .formkit-submit {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+  }
+
+  .resource-page .kit-embed :is(input, select, textarea, button) {
+    width: 100%;
+  }
+
+  .library-page .library-header {
+    padding-inline: 16px;
+    gap: 12px;
+  }
+
+  .library-page .brand {
+    min-width: 0;
+  }
+
+  .library-page .brand img {
+    flex: 0 0 auto;
+  }
+}
