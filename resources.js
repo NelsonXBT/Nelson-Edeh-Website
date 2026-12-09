@@ -8,11 +8,27 @@
       if (!resource) { document.querySelector('main').innerHTML = '<div class="resource-copy"><h1>Resource not found</h1><p class="description">This resource may have moved or is not published.</p><a class="telegram-button" href="/resources/">Browse all resources</a></div>'; return; }
       document.title = `${resource.title} | Nelson Edeh`;
       document.querySelector('meta[name="description"]').content = resource.description;
-      document.querySelector('#resource-heading').textContent = resource.heading;
+      const heading = document.querySelector('#resource-heading');
+      if (heading) heading.textContent = resource.heading;
       document.querySelector('#resource-description').textContent = resource.description;
       const telegram = document.querySelector('#telegram-link');
       telegram.href = resource.telegramUrl;
       telegram.setAttribute('aria-label', `View ${resource.title} prompts on Telegram`);
+      const kitEmbed = document.querySelector('.kit-embed');
+      if (kitEmbed && window.MutationObserver) {
+        const confirmationMessage = 'Thanks! Check your inbox for a confirmation email. Click the confirmation link to access your prompts.';
+        const updateConfirmation = () => {
+          const success = kitEmbed.querySelector('.formkit-alert-success');
+          if (!success || success.textContent.trim() === confirmationMessage) return;
+          success.textContent = confirmationMessage;
+          success.setAttribute('role', 'status');
+          success.setAttribute('aria-live', 'polite');
+          success.setAttribute('aria-atomic', 'true');
+        };
+        const kitObserver = new MutationObserver(updateConfirmation);
+        kitObserver.observe(kitEmbed, { childList: true, characterData: true, attributes: true, subtree: true, attributeFilter: ['class'] });
+        updateConfirmation();
+      }
       return;
     }
     const grid = document.querySelector('#resource-grid');

@@ -42,6 +42,25 @@
 .kit-embed { min-height: 0; line-height: 0; }
 .kit-embed iframe { display: block; }
 .privacy-note { margin-top: 4px; font-size: .72rem; }
+.signup-card .kit-embed .formkit-alert.formkit-alert-success {
+  display: block !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 8px 0 !important;
+  padding: 12px 14px !important;
+  border: 1px solid #D99A27 !important;
+  border-radius: 7px !important;
+  background: #29251e !important;
+  color: #f5f1e8 !important;
+  font-family: inherit !important;
+  font-size: .9rem !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+  letter-spacing: normal !important;
+  text-align: left !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+}
 .telegram-card { padding: 12px 14px; row-gap: 8px; column-gap: 10px; grid-template-columns: 32px 1fr; }
 .telegram-icon { width: 32px; height: 32px; }
 .telegram-copy h2 { font-size: .94rem; margin-bottom: 3px; }
@@ -70,6 +89,11 @@
   .instruction-option .instruction-label { font-size: .85rem; }
   .instruction-closing { margin-top: 10px; font-size: .81rem; }
   .signup-card { padding: 0 8px; }
+  .signup-card .kit-embed .formkit-alert.formkit-alert-success {
+    margin: 6px 0 !important;
+    padding: 11px 12px !important;
+    font-size: .86rem !important;
+  }
   .telegram-card { padding: 10px 12px; row-gap: 7px; }
   .telegram-copy p { font-size: .76rem; }
   .resource-actions { gap: 8px; }
