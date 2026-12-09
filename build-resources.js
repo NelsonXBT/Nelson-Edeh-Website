@@ -16,7 +16,8 @@ for (const resource of resources.filter((item) => item.status === 'published')) 
   const directory = path.join(root, resource.slug);
   fs.mkdirSync(directory, { recursive: true });
   const kitUid = resource.kitEmbedUid || '7b5a292c1d';
-  const page = template.replaceAll('{{SLUG}}', resource.slug).replaceAll('{{KIT_UID}}', kitUid);
+  const safeTelegramUrl = String(resource.telegramUrl || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const page = template.replaceAll('{{SLUG}}', resource.slug).replaceAll('{{KIT_UID}}', kitUid).replaceAll('{{TELEGRAM_URL}}', safeTelegramUrl);
   fs.writeFileSync(path.join(directory, 'index.html'), page);
 }
 console.log(`Built ${resources.filter((item) => item.status === 'published').length} published resource page(s).`);
