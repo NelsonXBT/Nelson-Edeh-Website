@@ -45,7 +45,7 @@ document.querySelectorAll('[data-film]').forEach((button) => {
   });
 });
 
-const menuToggle = document.querySelector('.menu-toggle');
+const menuToggle = document.querySelector('.menu');
 const primaryNav = document.querySelector('#primary-nav');
 const siteHeader = document.querySelector('header');
 
@@ -82,10 +82,10 @@ matchMedia('(min-width: 901px)').addEventListener('change', closeMenu);
 const root = document.documentElement;
 function setTheme(theme, save) {
   root.dataset.theme = theme;
-  document.querySelectorAll('.theme-toggle').forEach((button) => {
+  document.querySelectorAll('.tt').forEach((button) => {
     button.setAttribute('aria-pressed', String(theme === 'dark'));
     button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
-    const label = button.querySelector('.theme-label');
+    const label = button.querySelector('.lbl');
     if (label) label.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
   });
 
@@ -99,8 +99,9 @@ function setTheme(theme, save) {
 let savedTheme = 'light';
 try { savedTheme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (error) {}
 setTheme(savedTheme, false);
-document.querySelectorAll('.theme-toggle').forEach((button) => {
+document.querySelectorAll('.tt').forEach((button) => {
   button.addEventListener('click', () => {
     setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+    if (button.classList.contains('mob')) closeMenu();
   });
 });
