@@ -23,6 +23,9 @@
 .series-info h2 { margin: 0 0 16px; font-size: clamp(1.45rem, 2vw, 2rem); }
 .series-info > p { margin: 0 0 18px; color: var(--muted); line-height: 1.8; }
 .series-info > a { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px; color: var(--gold-text); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
+.audio-button { align-self: flex-start; padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--ink); cursor: pointer; font: 500 12px var(--body-font); }
+.audio-button:hover { border-color: var(--gold); color: var(--gold-text); }
+.series-info > a { margin-top: 8px; padding-top: 8px; }
 .series-page { display: flex; min-height: 0; flex: 1; align-items: center; padding-block: clamp(12px, 1.8vh, 24px); }
 .series-page > .wrap { width: min(1240px, 100%); }
 .series-heading { margin: 12px 0 16px; }
@@ -45,5 +48,6 @@
   .series-info { padding: 16px 18px; border-top: 1px solid var(--line); border-left: 0; }
   .series-info h2 { margin-bottom: 8px; font-size: 1.3rem; }
   .series-info > p { margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
-  .series-info > a { padding-top: 4px; }
+  .audio-button { padding: 7px 11px; }
+  .series-info > a { margin-top: 4px; padding-top: 4px; }
 }

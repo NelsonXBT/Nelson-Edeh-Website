@@ -140,6 +140,9 @@ if (episodeList) {
   ];
   const player = document.querySelector('#series-player');
   const nowPlaying = document.querySelector('#series-now-playing');
+  const audioButton = document.querySelector('#audio-button');
+  let youtubePlayer = null;
+  let pendingVideoId = null;
 
   episodes.forEach(([videoId, title, number], index) => {
     const button = document.createElement('button');
@@ -161,10 +164,16 @@ if (episodeList) {
     button.append(numberLabel, titleLabel, playIcon);
 
     button.addEventListener('click', () => {
-      const videoUrl = new URL(`https://www.youtube.com/embed/${videoId}`);
-      videoUrl.search = new URLSearchParams({ autoplay: '1', playsinline: '1', rel: '0' }).toString();
-      player.src = videoUrl.toString();
       player.title = `No Free Cargo: ${title}`;
+      if (youtubePlayer) {
+        youtubePlayer.unMute();
+        youtubePlayer.setVolume(100);
+        youtubePlayer.loadVideoById(videoId);
+        youtubePlayer.unMute();
+        youtubePlayer.setVolume(100);
+      } else {
+        pendingVideoId = videoId;
+      }
       nowPlaying.textContent = title;
       episodeList.querySelectorAll('.episode-choice').forEach((item) => {
         const active = item === button;
@@ -175,4 +184,48 @@ if (episodeList) {
 
     episodeList.append(button);
   });
+
+  const playerUrl = new URL(player.src);
+  playerUrl.searchParams.set('enablejsapi', '1');
+  playerUrl.searchParams.set('origin', window.location.origin);
+  player.src = playerUrl.toString();
+
+  audioButton.addEventListener('click', () => {
+    if (!youtubePlayer) return;
+    youtubePlayer.unMute();
+    youtubePlayer.setVolume(100);
+    youtubePlayer.playVideo();
+    audioButton.textContent = 'Sound on';
+  });
+
+  window.onYouTubeIframeAPIReady = () => {
+    youtubePlayer = new YT.Player('series-player', {
+      events: {
+        onReady(event) {
+          event.target.unMute();
+          event.target.setVolume(100);
+          if (pendingVideoId) event.target.loadVideoById(pendingVideoId);
+          else event.target.playVideo();
+          event.target.unMute();
+          event.target.setVolume(100);
+          pendingVideoId = null;
+        },
+        onAutoplayBlocked() {
+          audioButton.textContent = 'Tap to play with sound';
+        },
+        onStateChange(event) {
+          if (event.data === YT.PlayerState.PLAYING) {
+            event.target.unMute();
+            event.target.setVolume(100);
+            audioButton.textContent = 'Sound on';
+          }
+        },
+      },
+    });
+  };
+
+  const playerApi = document.createElement('script');
+  playerApi.src = 'https://www.youtube.com/iframe_api';
+  playerApi.async = true;
+  document.head.append(playerApi);
 }
