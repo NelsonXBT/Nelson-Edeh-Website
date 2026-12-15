@@ -74,3 +74,29 @@ window.addEventListener('resize', () => {
     setMenuOpen(false);
   }
 });
+
+const root = document.documentElement;
+function setTheme(theme, save) {
+  root.dataset.theme = theme;
+  document.querySelectorAll('.theme-toggle').forEach((button) => {
+    button.setAttribute('aria-pressed', String(theme === 'dark'));
+    button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    const label = button.querySelector('.theme-label');
+    if (label) label.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+  });
+
+  const colorScheme = document.querySelector('meta[name="color-scheme"]');
+  if (colorScheme) colorScheme.content = theme;
+  if (save) {
+    try { localStorage.setItem('theme', theme); } catch (error) {}
+  }
+}
+
+let savedTheme = 'light';
+try { savedTheme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (error) {}
+setTheme(savedTheme, false);
+document.querySelectorAll('.theme-toggle').forEach((button) => {
+  button.addEventListener('click', () => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+  });
+});
