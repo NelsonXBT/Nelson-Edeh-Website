@@ -16,6 +16,7 @@ filterButtons.forEach((button) => {
 });
 
 const filmIds = {
+  atamini: 'LRjX1mp7sEQ',
   'ring-road': 'IXxfpSez8vk',
   unreconciled: '6kEV58RXczQ',
 };
@@ -105,3 +106,73 @@ document.querySelectorAll('.tt').forEach((button) => {
     if (button.classList.contains('mob')) closeMenu();
   });
 });
+
+const episodeList = document.querySelector('#episode-list');
+if (episodeList) {
+  const episodes = [
+    ['SgNHxEXKPoY', 'Official Trailer', 'TRAILER'],
+    ['nT0RBpa8hOo', 'The Call', 'EP 01'],
+    ['NkFTiQi74A4', 'Before the Body Is Cold', 'EP 02'],
+    ['vHw9zszVRxg', 'The Burial War', 'EP 03'],
+    ['CjEzzzuBmZo', 'The Signature', 'EP 04'],
+    ['MY6-VWRkca4', 'The Black Dress', 'EP 05'],
+    ['4Rx0epDYnJY', 'The Stranger at the Wake', 'EP 06'],
+    ['OUeeFC-Dc7w', 'Temi Confronts the Stranger', 'EP 07'],
+    ['fUdRV0n_was', 'The Company', 'EP 08'],
+    ['THkxls3UyxU', 'The Second Will', 'EP 09'],
+    ['isRcxioK3Ls', 'Whose Son?', 'EP 10'],
+    ['qX7zLh4n3ow', 'The Debt', 'EP 11'],
+    ['cyOpjbc6bDU', 'The Hidden Truth & Missing Body', 'EP 12'],
+    ['KKsB7ABBQUc', 'The Highway', 'EP 13'],
+    ['ns4bQ6_5bLQ', 'Trending', 'EP 14'],
+    ['uUkCkEbyfvM', 'Live', 'EP 15'],
+    ['J75mz-bBW_4', 'Friday Payroll', 'EP 16'],
+    ['iEGcLaGgd6A', 'The Strike', 'EP 17'],
+    ['qoyXT0DWBDo', 'Parkvale Advisory', 'EP 18'],
+    ['NSTZ7T8-7fU', 'The Claim', 'EP 19'],
+    ['G67kPGcIhFM', 'The Court Hearing', 'EP 20'],
+    ['KW_n8iOOWXA', 'The Expert', 'EP 21'],
+    ['Te6MTaQQf6M', 'Kelechi’s Past', 'EP 22'],
+    ['4G-AKj0L4Ys', 'The Deposit Box', 'EP 23'],
+    ['3ELQrVXmezk', 'The Message', 'EP 24'],
+    ['TkbXWI0QYgk', 'The 30 Days Extension', 'EP 25'],
+    ['44ShUU-6dUA', 'The Bridge Money', 'EP 26'],
+  ];
+  const player = document.querySelector('#series-player');
+  const nowPlaying = document.querySelector('#series-now-playing');
+
+  episodes.forEach(([videoId, title, number], index) => {
+    const button = document.createElement('button');
+    button.className = `episode-choice${index === 0 ? ' is-active' : ''}`;
+    button.type = 'button';
+    button.dataset.seriesVideo = videoId;
+    button.setAttribute('aria-current', String(index === 0));
+
+    const numberLabel = document.createElement('span');
+    numberLabel.className = 'episode-number';
+    numberLabel.textContent = number;
+    const titleLabel = document.createElement('span');
+    titleLabel.className = 'episode-title';
+    titleLabel.textContent = title;
+    const playIcon = document.createElement('span');
+    playIcon.className = 'episode-play';
+    playIcon.setAttribute('aria-hidden', 'true');
+    playIcon.textContent = '▶';
+    button.append(numberLabel, titleLabel, playIcon);
+
+    button.addEventListener('click', () => {
+      const videoUrl = new URL(`https://www.youtube.com/embed/${videoId}`);
+      videoUrl.search = new URLSearchParams({ autoplay: '1', mute: '1', playsinline: '1', rel: '0' }).toString();
+      player.src = videoUrl.toString();
+      player.title = `No Free Cargo: ${title}`;
+      nowPlaying.textContent = title;
+      episodeList.querySelectorAll('.episode-choice').forEach((item) => {
+        const active = item === button;
+        item.classList.toggle('is-active', active);
+        item.setAttribute('aria-current', String(active));
+      });
+    });
+
+    episodeList.append(button);
+  });
+}

@@ -1,0 +1,49 @@
+.series-document { display: flex; min-height: 100svh; flex-direction: column; }
+.series-page { min-height: calc(100vh - 160px); padding-block: clamp(34px, 4vw, 56px) clamp(56px, 6vw, 80px); }
+.series-back, .series-footer a { color: var(--muted); font-size: 14px; text-decoration: none; }
+.series-back:hover, .series-footer a:hover { color: var(--gold-text); }
+.series-heading { margin: 22px 0 26px; }
+.series-heading h1 { margin: 0 0 4px; font-size: clamp(2.4rem, 4vw, 3.6rem); }
+.series-heading .series-credit { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.25; letter-spacing: .035em; }
+.series-feature { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 28px 58px -40px rgba(40, 20, 0, .48); }
+.episode-strip { display: flex; min-width: 0; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.episode-strip-label { flex: 0 0 auto; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .14em; }
+.episode-list { display: flex; min-width: 0; flex: 1; gap: 4px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
+.episode-choice { position: relative; display: flex; min-width: 48px; min-height: 34px; flex: 0 0 auto; align-items: center; justify-content: center; padding: 0 9px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; font: 600 10px/1 var(--body-font); letter-spacing: .04em; transition: background .18s ease, color .18s ease; }
+.episode-choice:hover { background: var(--bg-alt); color: var(--ink); }
+.episode-choice.is-active { background: color-mix(in srgb, var(--gold) 16%, var(--card)); color: var(--gold-text); }
+.episode-number { white-space: nowrap; }
+.episode-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.episode-play { display: none; }
+.series-layout { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(230px, .7fr); align-items: stretch; }
+.series-player-column { min-width: 0; align-self: center; padding: 12px; }
+.series-player-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #000; }
+.series-player-frame iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.series-info { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 38px); border-left: 1px solid var(--line); }
+.series-info h2 { margin: 0 0 16px; font-size: clamp(1.45rem, 2vw, 2rem); }
+.series-info > p { margin: 0 0 18px; color: var(--muted); line-height: 1.8; }
+.series-info > a { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px; color: var(--gold-text); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
+.series-page { display: flex; min-height: 0; flex: 1; align-items: center; padding-block: clamp(12px, 1.8vh, 24px); }
+.series-page > .wrap { width: min(1240px, 100%); }
+.series-heading { margin: 12px 0 16px; }
+.series-heading h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); }
+.series-player-column { padding: clamp(10px, 1.3vh, 14px); }
+.series-player-frame { width: min(100%, calc((100svh - 330px) * 16 / 9)); }
+@media (max-width: 900px) {
+  .series-page > .wrap { padding-inline: 8px; }
+  .series-page { align-items: flex-start; padding-block: 12px 18px; }
+  .series-heading { margin: 12px 0 14px; }
+  .series-heading h1 { font-size: clamp(2rem, 8vw, 2.7rem); }
+  .episode-strip { gap: 8px; padding: 8px 10px; }
+  .episode-strip-label { font-size: 9px; }
+  .episode-list { gap: 2px; }
+  .episode-choice { min-width: 42px; min-height: 34px; padding-inline: 7px; font-size: 9px; }
+  .series-layout { grid-template-columns: minmax(0, 1fr); }
+  .series-player-column { padding: 4px; }
+  .series-player-frame { width: 100%; }
+  .series-player-frame { border-radius: 8px; }
+  .series-info { padding: 16px 18px; border-top: 1px solid var(--line); border-left: 0; }
+  .series-info h2 { margin-bottom: 8px; font-size: 1.3rem; }
+  .series-info > p { margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
+  .series-info > a { padding-top: 4px; }
+}

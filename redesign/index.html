@@ -48,11 +48,11 @@
         </div>
       </nav>
       <div class="header-actions">
+        <a class="header-cta" href="#services">Learn</a>
         <button class="tt" type="button" aria-pressed="false" aria-label="Switch to dark mode">
           <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
         </button>
-        <a class="header-cta" href="#services">Learn</a>
         <button class="menu" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M4 7h16M4 12h16M4 17h16"/><path class="x" d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
@@ -78,7 +78,7 @@
           <figcaption class="portrait-pills" aria-label="Creative areas">
             <span>AI Filmmaking</span>
             <span>Commercials</span>
-            <span>AI Visual Media</span>
+            <span>AI Training</span>
           </figcaption>
         </figure>
 
@@ -102,16 +102,33 @@
     <section class="work-section" id="work" aria-labelledby="work-title">
       <div class="wrap">
         <div class="section-heading">
-          <div><p class="eyebrow">Selected work</p><h2 id="work-title">Stories. Images. Experiences.</h2></div>
-          <p class="section-intro">A selection of films and experiments made with an eye for story.</p>
+          <div><p class="eyebrow">Selected work</p><h2 id="work-title">Films. Commercials. Visual Stories</h2></div>
+          <p class="section-intro">Some selected films and commercials made with an eye for story</p>
         </div>
         <div class="work-tabs" role="group" aria-label="Filter selected work">
           <button type="button" aria-pressed="true" data-filter="all">All work</button>
           <button type="button" aria-pressed="false" data-filter="films">Films</button>
           <button type="button" aria-pressed="false" data-filter="commercials">Commercials</button>
-          <button type="button" aria-pressed="false" data-filter="visuals">AI visuals</button>
         </div>
         <div class="project-grid">
+          <article class="project-card" data-category="films">
+            <a class="project-player" href="no-free-cargo.html" aria-label="Open No Free Cargo episodes">
+              <img src="assets/images/no-free-cargo-thumbnail.png" alt="No Free Cargo poster featuring the series title and its lead characters" loading="lazy">
+              <span class="play-control" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></span>
+            </a>
+            <p class="project-meta">Vertical series · 26 episodes</p>
+            <h3>No Free Cargo</h3>
+            <p class="project-description">A family drama of inheritance, betrayal and secrets left behind when a powerful man dies.</p>
+          </article>
+          <article class="project-card" data-category="films">
+            <button class="project-player" type="button" data-film="atamini" aria-label="Play ATAMINI: A Journey to Save the Unborn">
+              <img src="https://i.ytimg.com/vi/LRjX1mp7sEQ/hqdefault.jpg" alt="ATAMINI: A Journey to Save the Unborn thumbnail" loading="lazy">
+              <span class="play-control" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg></span>
+            </button>
+            <p class="project-meta">Film · Nadidove Films</p>
+            <h3>Atamini</h3>
+            <p class="project-description">A journey to save the unborn.</p>
+          </article>
           <article class="project-card" data-category="films">
             <button class="project-player" type="button" data-film="ring-road" aria-label="Play Ring Road Drop Off">
               <img src="assets/images/ring-road-drop-off-poster.jpg" alt="Ring Road Drop Off poster" loading="lazy">
@@ -135,13 +152,12 @@
             <h3>Stories for brands, made to be felt.</h3>
             <p>Commercial work will be featured here as projects are released.</p>
           </article>
-          <article class="project-card project-placeholder" data-category="visuals">
+          <article class="project-card project-placeholder" data-category="commercials">
             <p class="project-meta">AI visuals</p>
             <h3>Worlds beyond the expected.</h3>
             <p>Visual explorations and experiments will be featured here soon.</p>
           </article>
         </div>
-        <p class="work-credit">Films produced through <a href="https://www.youtube.com/@Nadidove" target="_blank" rel="noopener noreferrer">Nadidove Films</a></p>
       </div>
     </section>
 
@@ -150,9 +166,9 @@
         <p class="eyebrow">What I do</p>
         <h2 id="services-title">Ideas shaped into moving images.</h2>
         <div class="service-grid">
-          <article class="service-card"><p>For storytellers</p><h3>AI Filmmaking</h3><p>Narrative short films, from script and character design to scene direction and the final cut.</p></article>
-          <article class="service-card"><p>For brands</p><h3>Commercials</h3><p>Product videos, brand films and visual ads, told with a cinematic point of view.</p></article>
-          <article class="service-card"><p>For any idea</p><h3>AI Visual Media</h3><p>Characters, environments and visual worlds, created to bring your idea to life.</p></article>
+          <article class="service-card"><p>For storytellers</p><h3>AI Filmmaking</h3><p>I develop and direct AI-powered films, from story development and character design to scene direction, video generation and final editing.</p></article>
+          <article class="service-card"><p>For brands</p><h3>Commercials</h3><p>I help brands create AI-powered commercials, product videos and brand films that capture attention, build awareness and drive sales.<br>I turn brand ideas and products into scroll-stopping videos that inspire action.</p></article>
+          <article class="service-card"><p>For individuals &amp; teams</p><h3>AI Training</h3><p>I train individuals and teams to use AI for filmmaking and visual content creation, covering AI tools, storytelling, image and video generation, and practical workflows.</p></article>
         </div>
         <div class="services-action"><a class="button" href="contact.html">Work with me</a></div>
       </div>
@@ -164,9 +180,9 @@
         <div class="about-copy">
           <p class="eyebrow">A little about me</p>
           <h2 id="about-title">Hi, I’m Nelson.</h2>
-          <p class="about-lead">Filmmaker and AI media specialist, drawn to the way images make us feel and stories bring us closer.</p>
-          <p>I’m interested in how emerging AI workflows can open new creative possibilities while keeping the human story at the centre.</p>
-          <p>My work moves between film, visual storytelling and the evolving craft of making media with AI.</p>
+          <p class="about-lead">I'm an AI media specialist and filmmaker, fascinated by how generative tools are expanding visual storytelling, and how stories make us feel and bring us closer.</p>
+          <p>I explore how emerging AI workflows can expand the possibilities of filmmaking and visual storytelling while keeping human stories at the centre.</p>
+          <p>My work spans AI filmmaking, commercials and visual content. I also train individuals and teams to use AI tools and workflows to bring their ideas to life through visual storytelling.</p>
           <p class="underlined-link about-more">More on <span aria-hidden="true">↓</span></p>
           <nav class="about-socials" aria-label="Social media">
             <a href="https://www.youtube.com/@Nelson-Edeh" target="_blank" rel="noopener noreferrer" aria-label="YouTube">

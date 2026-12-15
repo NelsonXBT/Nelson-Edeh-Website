@@ -134,6 +134,7 @@ button { font: inherit; }
   transition: background .2s ease, color .2s ease;
 }
 .header-cta:hover { background: var(--ink); color: var(--bg); }
+.header-actions > .header-cta { padding: 6px 24px; font-size: 15px; }
 .menu {
   display: none;
   width: 46px;
@@ -433,7 +434,7 @@ button { font: inherit; }
 }
 .service-card h3 { margin-bottom: 12px; font-size: 1.55rem; }
 .service-card p:last-child { margin: 0; color: #C9C1B2; }
-.services-action { margin-top: 52px; }
+.services-action { margin-top: 52px; text-align: center; }
 
 /* About */
 .about-section { background: var(--bg); }
@@ -558,6 +559,7 @@ button { font: inherit; }
   .site-header.open .menu .x { display: block; }
   html.noscroll { overflow: hidden; }
   .header-actions > .tt { display: none; }
+  .header-actions > .header-cta { padding: 8px 17px; font-size: 13px; }
   .header-actions { margin-left: auto; }
   .menu { display: inline-flex; }
   .contact-footer { flex-direction: column; justify-content: center; text-align: center; }
@@ -569,6 +571,7 @@ button { font: inherit; }
   .header-inner { min-height: 70px; }
   .logo { font-size: 18px; }
   .header-cta { padding: 7px 12px; font-size: 12px; }
+  .header-actions > .header-cta { padding: 7px 12px; font-size: 12px; }
   .menu { width: 44px; height: 44px; }
   .hero-grid { padding-top: 42px; padding-bottom: 54px; row-gap: 25px; }
   .hero-copy .eyebrow { margin-bottom: 17px; font-size: 11px; letter-spacing: .15em; }
