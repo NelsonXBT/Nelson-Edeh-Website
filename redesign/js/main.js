@@ -162,7 +162,7 @@ if (episodeList) {
 
     button.addEventListener('click', () => {
       const videoUrl = new URL(`https://www.youtube.com/embed/${videoId}`);
-      videoUrl.search = new URLSearchParams({ autoplay: '1', mute: '1', playsinline: '1', rel: '0' }).toString();
+      videoUrl.search = new URLSearchParams({ autoplay: '1', playsinline: '1', rel: '0' }).toString();
       player.src = videoUrl.toString();
       player.title = `No Free Cargo: ${title}`;
       nowPlaying.textContent = title;
