@@ -1,55 +1,99 @@
 .series-document { display: flex; min-height: 100svh; flex-direction: column; }
-.series-page { min-height: calc(100vh - 160px); padding-block: clamp(34px, 4vw, 56px) clamp(56px, 6vw, 80px); }
-.series-back, .series-footer a { color: var(--muted); font-size: 14px; text-decoration: none; }
-.series-back:hover, .series-footer a:hover { color: var(--gold-text); }
-.series-heading { margin: 22px 0 26px; }
-.series-heading h1 { margin: 0 0 4px; font-size: clamp(2.4rem, 4vw, 3.6rem); }
-.series-heading .series-credit { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.25; letter-spacing: .035em; }
-.series-feature { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: 0 28px 58px -40px rgba(40, 20, 0, .48); }
-.series-feature { border-color: color-mix(in srgb, var(--crimson) 46%, var(--line)); box-shadow: 0 24px 58px -36px color-mix(in srgb, var(--crimson) 36%, transparent), 0 0 0 1px color-mix(in srgb, var(--crimson) 10%, transparent); }
-.episode-strip { background: color-mix(in srgb, var(--crimson) 5%, var(--card)); }
-.episode-strip { display: flex; min-width: 0; align-items: center; gap: 14px; padding: 10px 16px; border-bottom: 1px solid var(--line); }
-.episode-strip-label { flex: 0 0 auto; color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .14em; }
-.episode-list { display: flex; min-width: 0; flex: 1; gap: 4px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; }
-.episode-choice { position: relative; display: flex; min-width: 48px; min-height: 34px; flex: 0 0 auto; align-items: center; justify-content: center; padding: 0 9px; border: 0; border-radius: 7px; background: transparent; color: var(--muted); cursor: pointer; font: 600 10px/1 var(--body-font); letter-spacing: .04em; transition: background .18s ease, color .18s ease; }
-.episode-choice:hover { background: var(--bg-alt); color: var(--ink); }
-.episode-choice.is-active { background: var(--crimson); color: #fff; box-shadow: 0 4px 14px color-mix(in srgb, var(--crimson) 30%, transparent); }
-.episode-number { white-space: nowrap; }
-.episode-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
-.episode-play { display: none; }
-.series-layout { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(230px, .7fr); align-items: stretch; }
-.series-player-column { min-width: 0; align-self: center; padding: 12px; }
-.series-player-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid color-mix(in srgb, var(--crimson) 42%, transparent); border-radius: 12px; background: #000; box-shadow: 0 0 26px color-mix(in srgb, var(--crimson) 16%, transparent); }
-.series-player-frame iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
-.series-info { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 38px); border-left: 1px solid var(--line); }
-.series-info h2 { margin: 0 0 16px; font-size: clamp(1.45rem, 2vw, 2rem); }
-.series-info > p { margin: 0 0 18px; color: var(--muted); line-height: 1.8; }
-.series-info > a { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 22px; color: var(--gold-text); font-size: 12px; font-weight: 600; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
-.audio-button { align-self: flex-start; padding: 8px 12px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: var(--ink); cursor: pointer; font: 500 12px var(--body-font); }
-.audio-button:hover { border-color: var(--crimson); background: color-mix(in srgb, var(--crimson) 8%, transparent); color: var(--crimson); }
-.series-info > a { margin-top: 8px; padding-top: 8px; }
 .series-page { display: flex; min-height: 0; flex: 1; align-items: center; padding-block: clamp(12px, 1.8vh, 24px); }
 .series-page > .wrap { width: min(1240px, 100%); }
+.series-back, .series-footer a { color: var(--muted); font-size: 14px; text-decoration: none; }
+.series-back:hover, .series-footer a:hover { color: var(--gold-text); }
 .series-heading { margin: 12px 0 16px; }
-.series-heading h1 { font-size: clamp(2rem, 3.6vw, 3.1rem); }
-.series-player-column { padding: clamp(10px, 1.3vh, 14px); }
-.series-player-frame { width: min(100%, calc((100svh - 330px) * 16 / 9)); }
+.series-heading h1 { margin: 0 0 4px; font-size: clamp(2rem, 3.6vw, 3.1rem); }
+.series-heading .series-credit { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.25; letter-spacing: .035em; }
+
+.series-feature {
+  scroll-margin-top: calc(90px + env(safe-area-inset-top, 0px));
+  overflow: hidden;
+  border: 1px solid rgba(230, 200, 135, .22);
+  border-radius: 28px;
+  color: var(--cream);
+  background: radial-gradient(70% 90% at 100% 0%, rgba(230, 200, 135, .16), transparent 65%), linear-gradient(160deg, #5A1220 0%, #2B0A11 48%, #150A0C 100%);
+  box-shadow: 0 50px 90px -48px rgba(90, 10, 30, .85);
+}
+.episode-strip {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 14px;
+  padding: 12px clamp(14px, 2vw, 24px);
+  border-bottom: 1px solid rgba(244, 238, 227, .1);
+  background: rgba(10, 4, 6, .3);
+}
+.episode-strip-label { flex: none; color: var(--gold-light); font-size: 11.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.episode-list {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 2px 28px 2px 4px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 44px), transparent);
+  mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 44px), transparent);
+}
+.episode-list::-webkit-scrollbar { display: none; }
+.episode-choice {
+  display: flex;
+  min-width: 48px;
+  min-height: 44px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 15px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: rgba(244, 238, 227, .62);
+  cursor: pointer;
+  font: 600 12.5px/1 var(--body-font);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  scroll-snap-align: center;
+  transition: color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.episode-choice:hover { background: rgba(244, 238, 227, .08); color: var(--cream); }
+.episode-choice.is-active { background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-deep)); color: #1A1206; box-shadow: 0 10px 24px -10px rgba(230, 200, 135, .7); }
+.episode-number { white-space: nowrap; }
+.episode-title, .episode-play { display: none; }
+
+.series-layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 32px); padding: clamp(14px, 2vw, 26px); }
+.series-player-column { min-width: 0; }
+.series-player-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: #0A0506; box-shadow: 0 0 0 1px rgba(244, 238, 227, .08), 0 30px 60px -28px rgba(0, 0, 0, .85); }
+.series-player-frame iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.series-info { display: flex; min-width: 0; flex-direction: column; gap: 14px; padding: clamp(20px, 2.4vw, 32px); border: 1px solid rgba(244, 238, 227, .1); border-radius: 18px; background: rgba(10, 4, 6, .34); }
+.series-info::before { content: "Now playing"; color: var(--gold-light); font-size: 11.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.series-info h2 { margin: 0; font: 600 clamp(1.6rem, 2.8vw, 2.4rem)/1.08 var(--display-font); letter-spacing: -.02em; }
+.series-info > p { margin: 0; color: #D8CDBD; font-size: 15.5px; line-height: 1.65; }
+.audio-button { align-self: flex-start; min-height: 46px; margin-top: auto; padding: 0 20px; border: 1.5px solid rgba(244, 238, 227, .4); border-radius: 99px; background: none; color: var(--cream); cursor: pointer; font: 500 15px var(--body-font); }
+.audio-button:hover { border-color: var(--cream); background: var(--cream); color: #15110D; }
+.series-info > a { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: 0; padding: 0 0 3px; border-bottom: 1.5px solid var(--gold); color: var(--gold-light); font-size: 12.5px; font-weight: 600; letter-spacing: .14em; text-decoration: none; text-transform: uppercase; }
+.series-info > a:hover { color: var(--cream); border-color: var(--cream); }
+
 @media (max-width: 900px) {
-  .series-page > .wrap { padding-inline: 8px; }
   .series-page { align-items: flex-start; padding-block: 12px 18px; }
+  .series-page > .wrap { padding-inline: clamp(20px, 4vw, 48px); }
   .series-heading { margin: 12px 0 14px; }
   .series-heading h1 { font-size: clamp(2rem, 8vw, 2.7rem); }
-  .episode-strip { gap: 8px; padding: 8px 10px; }
-  .episode-strip-label { font-size: 9px; }
-  .episode-list { gap: 2px; }
-  .episode-choice { min-width: 42px; min-height: 34px; padding-inline: 7px; font-size: 9px; }
-  .series-layout { grid-template-columns: minmax(0, 1fr); }
-  .series-player-column { padding: 4px; }
-  .series-player-frame { width: 100%; }
-  .series-player-frame { border-radius: 8px; }
-  .series-info { padding: 16px 18px; border-top: 1px solid var(--line); border-left: 0; }
-  .series-info h2 { margin-bottom: 8px; font-size: 1.3rem; }
-  .series-info > p { margin-bottom: 8px; font-size: 14px; line-height: 1.5; }
-  .audio-button { padding: 7px 11px; }
-  .series-info > a { margin-top: 4px; padding-top: 4px; }
+  .series-feature { border-radius: 22px; }
+  .episode-strip { gap: 0; padding: 8px 6px 8px 10px; }
+  .episode-strip-label { display: none; }
+  .episode-list { gap: 2px; padding: 2px 20px 2px 4px; }
+  .episode-choice { min-width: 44px; min-height: 44px; padding: 12px; font-size: 12px; }
+  .series-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; }
+  .series-player-frame { border-radius: 16px; }
+  .series-info { gap: 12px; padding: 20px; }
+  .series-info h2 { font-size: clamp(1.6rem, 7vw, 2rem); }
+  .series-info > p { font-size: 15px; }
+  .audio-button, .series-info > a { width: 100%; justify-content: center; align-self: stretch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .episode-choice { transition: none; }
 }
