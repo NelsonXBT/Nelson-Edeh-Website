@@ -1,3 +1,7 @@
+document.querySelectorAll('[data-current-year]').forEach((element) => {
+  element.textContent = String(new Date().getFullYear());
+});
+
 const filterButtons = [...document.querySelectorAll('.work-tabs [data-filter]')];
 const projectCards = [...document.querySelectorAll('.project-grid [data-category]')];
 

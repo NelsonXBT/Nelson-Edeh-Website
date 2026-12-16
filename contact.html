@@ -116,8 +116,9 @@ html.noscroll{overflow:hidden}}
 <div class="ok" id="ok" role="status"></div></aside>
 </div></section>
 </main>
-<footer><div class="wrap"><span>© 2026 Nelson Edeh. All rights reserved.</span></div></footer>
+<footer><div class="wrap"><span>© <span data-current-year>2026</span> Nelson Edeh. All rights reserved.</span></div></footer>
 <script>
+document.querySelectorAll('[data-current-year]').forEach(el=>{el.textContent=new Date().getFullYear()});
 const m=document.querySelector('.menu'),n=document.getElementById('nav');
 const hd=document.querySelector('header');
 function closeM(){n.classList.remove('open');hd.classList.remove('open');document.documentElement.classList.remove('noscroll');m.setAttribute('aria-expanded',false);m.setAttribute('aria-label','Open navigation menu')}
